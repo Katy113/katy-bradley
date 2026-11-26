@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Katy Bradley — UX Design Consultant Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Atkinson Hyperlegible"', '"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', '"Atkinson Hyperlegible"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        cream: '#FAF8F3',
+                        charcoal: '#1F1F1D',
+                        sand: '#E6E2D8',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Dyslexia & ADHD-Friendly Base Typography */
+        body {
+            background-color: #FAF8F3;
+            color: #1F1F1D;
+            line-height: 1.72;
+            letter-spacing: 0.015em;
+            word-spacing: 0.04em;
+            text-align: left;
+        }
+
+        /* High-visibility keyboard & assistive focus ring */
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid #0B0C0C;
+            outline-offset: 2px;
+            background-color: #FEF08A;
+            color: #0B0C0C;
+        }
+
+        /* Print Styles for CV Page */
+        @media print {
+            header, footer, .no-print {
+                display: none !important;
+            }
+            body {
+                background: #FFFFFF !important;
+                color: #000000 !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-[#1F1F1D] selection:text-[#FAF8F3]">
+
+    <!-- Traditional Site Header & Navigation -->
+    <header class="bg-[#FAF8F3] border-b border-[#E6E2D8]">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <!-- Brand / Home Link -->
+            <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-[#1F1F1D] text-[#FAF8F3] flex items-center justify-center font-display font-bold text-base">
+                    KB
+                </span>
+                <div>
+                    <div class="font-display font-bold text-base text-[#1F1F1D] leading-tight">Katy Bradley</div>
+                    <div class="font-mono text-xs text-zinc-600">UX Design Consultant</div>
+                </div>
+            </a>
+
+            <!-- Main Site Navigation -->
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+                <nav aria-label="Main Navigation" class="flex flex-wrap items-center gap-1.5 sm:gap-4 text-xs sm:text-sm font-semibold">
+                    <a href="#home" data-nav="home" onclick="navigateTo('home'); return false;" class="nav-link px-2.5 py-1.5 rounded-lg text-zinc-700 hover:text-[#1F1F1D] transition-colors">Home</a>
+                    <a href="#work" data-nav="work" onclick="navigateTo('work'); return false;" class="nav-link px-2.5 py-1.5 rounded-lg text-zinc-700 hover:text-[#1F1F1D] transition-colors">Work <span class="font-mono text-[11px] opacity-75">(5)</span></a>
+                    <a href="#ai-workflow" data-nav="ai-workflow" onclick="navigateTo('ai-workflow'); return false;" class="nav-link px-2.5 py-1.5 rounded-lg text-zinc-700 hover:text-[#1F1F1D] transition-colors">AI Workflow</a>
+                    <a href="#about" data-nav="about" onclick="navigateTo('about'); return false;" class="nav-link px-2.5 py-1.5 rounded-lg text-zinc-700 hover:text-[#1F1F1D] transition-colors">About</a>
+                    <a href="#cv" data-nav="cv" onclick="navigateTo('cv'); return false;" class="nav-link px-2.5 py-1.5 rounded-lg text-zinc-700 hover:text-[#1F1F1D] transition-colors">CV</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Page Container (Renders Dedicated Standalone Pages) -->
+    <main id="page-root" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <!-- Populated cleanly via static page templates -->
+    </main>
+
+    <!-- Accessible Click-to-Enlarge Image Lightbox -->
+    <div id="image-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" class="fixed inset-0 z-50 hidden bg-black/85 p-4 sm:p-8 flex items-center justify-center">
+        <div class="relative max-w-5xl w-full bg-[#FAF8F3] rounded-2xl border border-[#E6E2D8] overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-5 py-3 bg-white border-b border-[#E6E2D8]">
+                <span class="font-mono text-xs font-semibold text-zinc-600">Case Study Artefact Inspection</span>
+                <button id="lightbox-close" onclick="closeLightbox()" class="px-3 py-1 rounded-lg bg-[#1F1F1D] text-[#FAF8F3] text-xs font-semibold hover:bg-zinc-800">
+                    Close (Esc) ✕
+                </button>
+            </div>
+            <div class="p-4 sm:p-6 bg-[#F2EFE7] flex items-center justify-center max-h-[75vh] overflow-auto">
+                <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[68vh] w-auto h-auto rounded-xl border border-[#D6D1C4] object-contain bg-white" />
+            </div>
+            <div class="px-5 py-4 bg-white border-t border-[#E6E2D8]">
+                <p id="lightbox-caption" class="text-sm text-[#1F1F1D] font-medium max-w-[75ch]"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Traditional Site Footer -->
+    <footer class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16 border-t border-[#E6E2D8]">
+        <div class="bg-[#1F1F1D] text-[#FAF8F3] rounded-3xl p-7 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
+            <div class="max-w-xl space-y-2">
+                <div class="font-mono text-xs text-zinc-400">Get in Touch</div>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">
+                    Looking for a Principal or Lead UX Design Consultant?
+                </h2>
+                <p class="text-zinc-300 text-sm sm:text-base max-w-[60ch]">
+                    Available for strategic UX leadership, public-sector service transformation, and end-to-end product delivery.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+                <a href="https://www.linkedin.com/in/katybradley1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white text-sm font-semibold transition-colors">
+                    <span>LinkedIn Profile</span>
+                    <span class="px-2 py-0.5 rounded bg-[#FAF8F3] text-[#1F1F1D] text-xs font-bold">View ↗</span>
+                </a>
+                <a href="#cv" onclick="navigateTo('cv'); return false;" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-[#FAF8F3] text-[#1F1F1D] hover:bg-white text-sm font-semibold transition-colors">
+                    <span>View CV</span>
+                    <span class="font-mono text-xs">→</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="mt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-600">
+            <p>© 2026 Katy Bradley — UX Design Consultant.</p>
+            <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-4 font-semibold">
+                <a href="#home" onclick="navigateTo('home'); return false;" class="hover:text-[#1F1F1D]">Home</a>
+                <a href="#work" onclick="navigateTo('work'); return false;" class="hover:text-[#1F1F1D]">Work (5)</a>
+                <a href="#ai-workflow" onclick="navigateTo('ai-workflow'); return false;" class="hover:text-[#1F1F1D]">AI Workflow</a>
+                <a href="#about" onclick="navigateTo('about'); return false;" class="hover:text-[#1F1F1D]">About</a>
+                <a href="#cv" onclick="navigateTo('cv'); return false;" class="hover:text-[#1F1F1D]">CV</a>
+                <a href="https://www.linkedin.com/in/katybradley1" target="_blank" rel="noopener noreferrer" class="hover:text-[#1F1F1D]">LinkedIn ↗</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * Complete Dataset for Katy Bradley's 5 Case Studies (Written in UK English)
+         */
+        const caseStudiesData = [
+            {
+                slug: "case-desnz",
+                number: "01",
+                domain: "public",
+                domainLabel: "Public Sector & Reporting",
+                client: "Department for Energy Security & Net Zero (DESNZ)",
+                partners: "Thoughtworks & Salesforce Delivery Partner",
+                platform: "Grant Recipient Portal • GOV.UK & Accessibility Standards",
+                role: "Lead UX Designer",
+                timeline: "Warm Homes Grant Reporting Portal",
+                title: "Driving Strategic Clarity and Design Governance: DESNZ Grant Management System",
+                tldr: "Uncovered why 71.4% of council and housing staff struggled to update project risks and fixed 15+ accessibility barriers on a national home-insulation grant portal—creating a clear Design Fundamentals Guide so teams could build simple, accessible pages.",
+                metrics: [
+                    { value: "68 / 100 Score", label: "Baseline usability score showing daily reporting friction" },
+                    { value: "15+ Fixes", label: "Resolved colour contrast, keyboard & screen-reader barriers" },
+                    { value: "71.4% Struggled", label: "Found updating project risks average or poor (42.9% very low)" }
+                ],
+                context: "The Department for Energy Security and Net Zero (DESNZ) runs multi-million-pound home upgrade programmes—including the Warm Homes: Social Housing Fund and Warm Homes: Local Grant—helping make UK homes warmer and more energy-efficient. Every month, local councils, housing associations, and charities must report how many homes they have upgraded and how grant money is being spent. Previously, teams relied on complicated spreadsheets that caused errors and confusion, so a new online Grant Management System was commissioned to replace them.",
+                problem: "The early version of the online portal was built using standard Salesforce layouts, which clashed with the clear, straightforward experience people expect from a GOV.UK service. With no shared design rules across the government team, Thoughtworks, and the technical supplier, pages looked inconsistent, forms were hard to navigate with a keyboard or screen reader, and busy housing officers had to do extra manual work just to submit their monthly numbers.",
+                researchMethods: [
+                    "Watched local council and housing staff complete real monthly reporting tasks one-to-one, measuring ease of use with a standard usability score (68 out of 100) and checking every page for accessibility barriers.",
+                    "Sent a structured feedback survey to more than 300 grant recipients across local councils and social housing providers to see which tasks slowed them down most.",
+                    "Found that 71.4% of people (10 out of 14 respondents, with 42.9% giving the lowest possible rating) found updating their project risk register average or poor—giving clear proof for redesigning those screens."
+                ],
+                personas: [
+                    {
+                        name: "Matthew — Domestic Retrofit Manager, Manchester City Council",
+                        quote: "It is a pain having to add individual phase spend and then also add overall grant spend. The overall spend should be automatically calculated by what is being input into each phase.",
+                        detail: "Needed the portal to add up spending across project stages automatically instead of forcing staff to enter the same totals twice."
+                    },
+                    {
+                        name: "Jenny — Programme Co-ordinator",
+                        quote: "The portal is great, but it would be useful if we could also export the data as dashboards to use as internal reporting to our lead members.",
+                        detail: "Wanted a clear summary of progress against targets that she could easily share with senior council leaders."
+                    }
+                ],
+                keyInsight: "Turning Design Feedback into Shared Team Action: Rather than treating clunky screens as a minor visual issue, I reviewed the site against real user needs, accessibility rules, and GOV.UK design standards—showing leaders how confusing forms led directly to reporting mistakes and extra support calls. I then ran collaborative Mural workshops where designers, developers, and policy leads sorted issues into clear priorities so fixes could be built into upcoming releases.",
+                decisions: [
+                    "Created the GMS Design Fundamentals Guide—a practical, plain-English handbook giving everyone on the project one shared set of rules for building accessible, GOV.UK-style pages.",
+                    "Set four clear everyday design rules: use plain sentence case instead of shouting in title case, stick to single-column forms so people using screen magnifiers or keyboards never get lost, place clear labels above every box rather than hiding hints inside fields, and size input boxes to match the expected answer.",
+                    "Redesigned the Homepage v2 dashboard so grant recipients see upcoming monthly deadlines, project status (Red/Amber/Green), spending against targets, and open tasks the moment they sign in."
+                ],
+                beforeState: "No shared design rules across teams; inconsistent layouts, multi-column forms, and 15+ accessibility barriers; housing staff forced to manually add up phase spending and lacking bulk property uploads; slow debates and costly rework after pages were built.",
+                afterState: "One shared Design Fundamentals Guide used by all teams; clean, single-column forms meeting accessibility standards; a redesigned Homepage v2 highlighting deadlines and tasks; faster team onboarding, leader-backed improvements, and smoother delivery.",
+                reflection: "Working across government policy teams, Thoughtworks, and an external technical supplier showed that lasting design impact comes from giving people clear, practical rules they can use every day. By backing up user stories with hard survey numbers and visual 'Do and Don't' examples, we replaced guesswork with shared standards that made monthly reporting calmer and more reliable for councils across the UK.",
+                renderMockup: () => `
+                    <div class="bg-[#F3F2F1] p-5 rounded-2xl border border-[#E6E2D8]">
+                        <div class="bg-white rounded-xl border border-zinc-300 overflow-hidden">
+                            <div class="bg-[#003078] text-white px-4 py-2.5 flex items-center justify-between">
+                                <span class="text-xs font-semibold">DESNZ • Warm Homes Grant Portal</span>
+                                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white/15">Accessible Standard</span>
+                            </div>
+                            <div class="p-4 space-y-3">
+                                <div class="flex items-center justify-between border-b border-zinc-100 pb-2">
+                                    <div>
+                                        <div class="text-sm font-bold text-zinc-900">Homepage v2 • Grant Summary</div>
+                                        <div class="text-xs text-zinc-600">Monthly update due in 17 days</div>
+                                    </div>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">Status: On Track</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <div class="p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200">
+                                        <div class="font-mono text-[10px] font-bold text-emerald-800">✓ Do (Clear Rule)</div>
+                                        <div class="text-xs text-zinc-800 font-medium mt-1">Single-column form & plain sentence case</div>
+                                    </div>
+                                    <div class="p-2.5 rounded-lg bg-rose-50/70 border border-rose-200">
+                                        <div class="font-mono text-[10px] font-bold text-rose-800">✕ Don't</div>
+                                        <div class="text-xs text-zinc-600 line-through mt-1">Multi-Column Title Case</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                renderCardPreview: () => `
+                    <div class="bg-[#F3F2F1] p-4 rounded-2xl border border-[#E6E2D8] space-y-2.5">
+                        <div class="overflow-hidden rounded-xl border border-[#D6D1C4] bg-white">
+                            <img src="GMS project.jpg" alt="Residential solar energy upgrades supported by the DESNZ Grant Management System" class="w-full h-56 object-cover object-center" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                            <div style="display:none;" class="p-4 space-y-2">
+                                <div class="bg-[#003078] text-white px-3 py-2 rounded-lg text-xs font-semibold">DESNZ • Warm Homes Grant Portal</div>
+                                <div class="text-xs font-bold text-zinc-900">Design Fundamentals Guide & Homepage v2</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] font-mono text-zinc-600 px-1">
+                            <span>Warm Homes Grant Portal</span>
+                            <span>DESNZ • Design Governance</span>
+                        </div>
+                    </div>
+                `,
+                sectionMedia: {
+                    artifact: [
+                        {
+                            src: "GMS project.jpg",
+                            alt: "Residential solar panel retrofits supported by the DESNZ Warm Homes Grant Management System",
+                            caption: "Figure 1: Real-World Home Upgrades — Solar panels and home insulation schemes across the UK tracked through the DESNZ Grant Management System."
+                        }
+                    ],
+                    context: [
+                        {
+                            src: "desnz GMS architecture diagram.png",
+                            alt: "Diagram showing how DESNZ, delivery teams, the online portal, local councils, and charities work together",
+                            caption: "Figure 2: How Everyone Works Together — Mapping roles and reporting responsibilities across DESNZ, delivery teams, local councils, and charities."
+                        },
+                        {
+                            src: "Fragmented early-stage GMS interface2.jpg",
+                            alt: "Early version of the grant portal showing disconnected charts and a long chat feed",
+                            caption: "Figure 3: Early Portal Review — Spotting disconnected charts and cluttered feeds in the first version of the portal that made monthly reporting confusing."
+                        }
+                    ],
+                    research: [
+                        {
+                            src: "Grant recipient user testing synthesis.jpg",
+                            alt: "Sticky-note summary of user testing feedback across fraud and error reporting screens",
+                            caption: "Figure 4: Listening to Grant Recipients — Grouping feedback from live testing sessions to uncover confusing wording and missing report export options."
+                        }
+                    ],
+                    decisions: [
+                        {
+                            src: "low fi 2.jpg",
+                            alt: "Homepage v2 wireframe showing clear reporting due dates, spending summaries, and open tasks",
+                            caption: "Figure 5: Redesigned Homepage v2 — Bringing upcoming report deadlines, spending progress, and open tasks to the top of the screen."
+                        },
+                        {
+                            src: "Design fundamentals guide forms.jpg",
+                            alt: "Design Fundamentals Guide page showing Do and Don't examples for accessible single-column forms",
+                            caption: "Figure 6: Design Fundamentals Guide (Forms) — Clear 'Do and Don't' examples showing why single-column forms with top labels are easier for everyone to use."
+                        },
+                        {
+                            src: "Design fundamentals guide capitalisation.jpg",
+                            alt: "Design Fundamentals Guide page showing Do and Don't examples for plain sentence case",
+                            caption: "Figure 7: Design Fundamentals Guide (Plain Language) — Using everyday sentence case across headings and buttons so pages are calmer and easier to read."
+                        }
+                    ]
+                }
+            },
+            {
+                slug: "case-naptan",
+                number: "02",
+                domain: "public",
+                domainLabel: "Public Sector & Transport",
+                client: "Department for Transport (DfT)",
+                partners: "Thoughtworks & Citizens Advice",
+                platform: "GOV.UK Website • Cloud-Hosted Service (WCAG 2.1 AA)",
+                role: "Lead UX Designer",
+                timeline: "Discovery through Public Beta (Launched 1 November 2021)",
+                title: "Modernising NaPTAN: Rebuilding the Invisible Backbone of UK Public Transport",
+                tldr: "Redesigned the national service behind Great Britain's 400,000+ bus stops, train stations, and ferry ports—restoring trust between local council editors and frontline advisers, saving 20 minutes per Citizens Advice call, passing all 14 government service checks, and launching to the public on 1 November 2021.",
+                metrics: [
+                    { value: "400,000+ Stops", label: "Bus, rail, tram & ferry points across Britain" },
+                    { value: "14 / 14 Met", label: "Passed all government service standard checks" },
+                    { value: "20 Mins Saved", label: "Per Citizens Advice call with reliable local info" }
+                ],
+                context: "NaPTAN (National Public Transport Access Nodes) is the behind-the-scenes directory powering almost every public transport journey planned across Great Britain—covering more than 400,000 bus stops, train stations, airports, tram stops, and ferry piers used by apps like Google Maps and Citymapper, local councils, and emergency services. However, the ageing system behind it was struggling to keep up, leaving councils and journey planners with outdated stop locations and slow, fragile file uploads.",
+                problem: "Research with Citizens Advice showed that frontline advisers gave up on the official local search tool 90% of the time—losing up to 20 minutes per phone call hunting through Google, Teams chats, and local spreadsheets to help people find nearby buses and community support. At the same time, local council staff had to edit spreadsheets by hand, email them to outside suppliers for file conversion, and wait overnight for updates—only for a single typing mistake in a stop name to cancel the whole upload without explaining what went wrong.",
+                researchMethods: [
+                    "Ran one-to-one interviews with frontline Citizens Advice advisers and regional council editors to see their everyday workarounds and frustrations first-hand.",
+                    "Walked through live workflows with Department for Transport and Citizens Advice specialists to see how stop locations are checked against bus timetables and street maps.",
+                    "Reviewed search drop-off data from Find Your Local Citizens Advice alongside team empathy mapping workshops to spot where people got stuck.",
+                    "Partnered with the Digital Accessibility Centre (DAC) to test the service with disabled users—resolving major barriers for people using desktop and mobile screen readers (JAWS, NVDA, iOS, and Android) alongside keyboard and voice navigation."
+                ],
+                personas: [
+                    {
+                        name: "Tracy — Frontline Citizens Advice Adviser (The 20-Minute Delay)",
+                        quote: "If that had come up on LSS in the first place, I wouldn't have wasted time searching for information.",
+                        detail: "Gave up on the old search tool 90% of the time because local details were missing or out of date—losing up to 20 minutes per call while helping people find local transport and support services."
+                    },
+                    {
+                        name: "Alexander House (Age 55) — Transport Data Manager, South West",
+                        quote: "National PTI look after 19 out of the 20 authorities in the South West, so I download the data for the rest of the country from NaPTAN.",
+                        detail: "Downloads national stop files every week to keep regional journey planners accurate; frustrated by clunky file rules, unclear error messages, and awkward stop-naming limits."
+                    }
+                ],
+                keyInsight: "Fixing a Broken Cycle of Trust: Council editors stopped updating local records because they assumed nobody was looking at them ('There's very little [for my office] on LSS, so we don't update it much... If I had volunteers on national adviceline moaning about poor information, that would motivate me to update it'), while advisers avoided the tool because the records were stale. Bringing trusted data together in one place broke that cycle and gave both sides a reason to rely on the service.",
+                decisions: [
+                    "Replaced the fragile legacy database with a modern cloud service so regional teams can upload and download large national stop files simultaneously without slowdowns.",
+                    "Created clear, plain-English GOV.UK download pages letting users choose between the full national dataset (spreadsheet CSV or structured XML) or filtering just the local councils they need.",
+                    "Built instant file checks that catch formatting mistakes and strip out accidental personal details straight away—showing clear, helpful error messages at the top of the page instead of making staff wait overnight.",
+                    "Fixed accessibility barriers identified by the Digital Accessibility Centre—improving keyboard tab order, link descriptions, visible focus highlights, and plain-English explanations of transport acronyms."
+                ],
+                beforeState: "Fragile ageing database prone to breakdowns; manual file conversion and overnight uploads where one small typo failed silently; advisers abandoning search 90% of the time and losing up to 20 minutes per call.",
+                afterState: "Reliable cloud-hosted GOV.UK service; instant self-service downloads for national or local council stops; clear on-screen error checks; passed all 14 government service standard checks and launched to the public on 1 November 2021.",
+                reflection: "Redesigning invisible public infrastructure proved that the best user experience often goes unnoticed—millions of passengers never have to think about transport files, their bus simply shows up on time. Translating between specialist transport planners and busy Citizens Advice advisers reinforced that lasting change comes from removing hidden bottlenecks and rebuilding trust between the people who publish information and the people who rely on it.",
+                renderCardPreview: () => `
+                    <div class="bg-[#F3F2F1] p-4 rounded-2xl border border-[#E6E2D8] space-y-2.5">
+                        <div class="overflow-hidden rounded-xl border border-[#D6D1C4] bg-white">
+                            <img src="dft project.jpg" alt="Multimodal UK public transport infrastructure powered by NaPTAN national access nodes" class="w-full h-56 object-cover object-center" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                            <div style="display:none;" class="p-4 space-y-2">
+                                <div class="bg-[#0B0C0C] text-white px-3 py-2 rounded-lg text-xs font-semibold">GOV.UK | NaPTAN & NPTG</div>
+                                <div class="text-xs font-bold text-zinc-900">400,000+ National Transport Stops • GOV.UK Beta</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] font-mono text-zinc-600 px-1">
+                            <span>UK Public Transport Directory</span>
+                            <span>DfT • GOV.UK Beta</span>
+                        </div>
+                    </div>
+                `,
+                sectionMedia: {
+                    artifact: [
+                        {
+                            src: "dft project.jpg",
+                            alt: "Everyday UK buses and cycle lanes supported by the national NaPTAN transport directory",
+                            caption: "Figure 1: Everyday Commuter Impact — Grounding our design in the real-world bus, train, and cycle journeys powered by over 400,000 UK transport stops."
+                        }
+                    ],
+                    context: [
+                        {
+                            src: "CSV:XML data points an advisor helping a client.jpg",
+                            alt: "Illustration connecting reliable transport data files to a Citizens Advice adviser helping a resident",
+                            caption: "Figure 2: Connecting Reliable Data to Human Support — Showing how clean, accurate transport files directly help Citizens Advice advisers guide residents to local services."
+                        }
+                    ],
+                    research: [
+                        {
+                            src: "design inception.jpg",
+                            alt: "Remote collaborative workshop board mapping user needs, journeys, and priorities",
+                            caption: "Figure 3: Remote Discovery Workshop — Bringing Department for Transport and Citizens Advice teams together on Mural to align around real user needs."
+                        },
+                        {
+                            src: "alex persona copy.jpg",
+                            alt: "User Persona: Alexander House, Transport Data Manager in the South West",
+                            caption: "Figure 4: Transport Data Manager Persona (Alexander House) — Capturing how regional transport managers download weekly national stop files and keep local journey planners accurate."
+                        }
+                    ],
+                    decisions: [
+                        {
+                            src: "beta naptan live 2.jpg",
+                            alt: "Redesigned GOV.UK Download Pathway Hub separating national and local council stop downloads",
+                            caption: "Figure 5: Clear GOV.UK Download Pathways — Separating full national downloads from local council filters with plain-English guidance."
+                        },
+                        {
+                            src: "beta naptan live 3.jpg",
+                            alt: "National Stop Data format selection screen showing clear file sizes for CSV and XML",
+                            caption: "Figure 6: Straightforward File Format Choice — Showing clear file sizes (96.9MB spreadsheet vs. 552.1MB structured file) so users can download with confidence."
+                        },
+                        {
+                            src: "Accessibility Audit 1.jpg",
+                            alt: "Digital Accessibility Centre testing summary highlighting screen reader barriers",
+                            caption: "Figure 7: Accessibility Testing Insights — Reviewing feedback from disabled users across screen readers, keyboard, and voice tools to prioritise urgent fixes."
+                        },
+                        {
+                            src: "Accessibility Audit 2.jpg",
+                            alt: "WCAG 2.1 accessibility improvements across focus order, clear links, and plain language",
+                            caption: "Figure 8: Accessibility Improvements — Organising fixes for keyboard focus order, descriptive links, visible focus highlights, and plain-English labels."
+                        }
+                    ]
+                },
+                renderMockup: () => `
+                    <div class="bg-[#F3F2F1] p-5 rounded-2xl border border-[#E6E2D8]">
+                        <div class="bg-white rounded-xl border border-zinc-300 overflow-hidden">
+                            <div class="bg-[#0B0C0C] text-white px-4 py-2.5 flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-bold text-xs">GOV.UK</span>
+                                    <span class="text-zinc-400 text-xs">|</span>
+                                    <span class="text-xs font-medium text-zinc-200">NaPTAN & NPTG</span>
+                                </div>
+                                <span class="px-2 py-0.5 bg-[#1D70B8] text-white font-mono text-[10px] font-bold">BETA</span>
+                            </div>
+                            <div class="h-1.5 bg-[#1D70B8]"></div>
+                            <div class="p-4 space-y-3">
+                                <div class="text-sm font-bold text-[#0B0C0C]">Download stop data by local authority</div>
+                                <div class="p-3 border-l-4 border-[#00703C] bg-emerald-50/70">
+                                    <div class="text-xs font-bold text-[#00703C]">✓ File Checked & Verified • Ready to Use</div>
+                                    <div class="text-xs text-zinc-700 mt-0.5">400,218 UK transport stops kept up to date</div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <div class="p-2.5 rounded border border-zinc-300 bg-zinc-50">
+                                        <div class="text-xs font-bold text-[#0B0C0C]">Spreadsheet (CSV)</div>
+                                        <div class="font-mono text-[11px] text-zinc-600">96.9 MB • Instant</div>
+                                    </div>
+                                    <div class="p-2.5 rounded border-2 border-[#0B0C0C] bg-white">
+                                        <div class="text-xs font-bold text-[#0B0C0C]">● Structured File (XML)</div>
+                                        <div class="font-mono text-[11px] text-zinc-600">552.1 MB • Journey Planners</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                slug: "case-assess",
+                number: "03",
+                domain: "public",
+                domainLabel: "Student Finance & Casework",
+                client: "Student Loans Company (SLC)",
+                partners: "Student Finance England & Wales • Thoughtworks",
+                platform: "Caseworker Web Tool • Desk Research, Paper Testing & Live Prototypes",
+                role: "Lead UX Designer (with Junior SLC User Researcher)",
+                timeline: "Aug – Oct 2018 (3 Months) • 19/20 Academic Year Rollout",
+                title: "Assess Platform Redesign: Unifying the Enterprise Experience for Student Finance",
+                tldr: "Redesigned the system staff use to assess Postgraduate Master's Loan applications across Darlington and Llandudno offices—raising usability scores from 67 to 73 (+6 points), cutting new-starter training from weeks to hours, and arranging parent details side-by-side to match paper forms.",
+                metrics: [
+                    { value: "73 / 100 Score (+6)", label: "Up from 67 baseline in Llandudno testing" },
+                    { value: "Hours, Not Weeks", label: "New-starter training time cut dramatically" },
+                    { value: "One Shared Feed", label: "Notes, letters & case history in one place" }
+                ],
+                context: "Student Finance Wales and Student Finance England review student loan applications that shape the university plans of hundreds of thousands of students each year. Between August and October 2018, I worked as Lead UX Designer alongside a junior researcher from the Student Loans Company with two clear goals: design an easy-to-use tool for reviewing Postgraduate Master's Loan applications in time for the 19/20 academic year, and create a cleaner, unified layout that could later replace older systems for undergraduate loans too.",
+                problem: "Assessors suffered severe friction jumping across dozens of tabs between two disconnected legacy platforms—the Local Authority (LA) Portal and BCF—just to check a student's details, household income, supporting documents, and past notes. Because the old software was so confusing, new staff needed weeks of one-to-one coaching before they could work independently, all while facing strict daily targets and heavy penalties for small mistakes.",
+                researchMethods: [
+                    "Darlington Operations Office (Early Visits): Sat beside 3 experienced assessors as they worked—discovering that confusing labels like 'linked accounts' caused hesitation, and that staff badly needed an 'expand all' button so important notes didn't stay hidden.",
+                    "Llandudno Processing Centre (Benchmarking & Observation): Worked with 10 staff members across pre-assessment, casework, and the contact centre (with 2 months to 5 years of experience), recording a baseline usability score of 67 out of 100 and spotting sticky notes and cheat-sheets stuck all over monitors.",
+                    "Reviewing Where Staff Got Stuck: Grouped everyday frustrations into three clear areas—too many scattered tabs, fear of making accidental mistakes that only showed up at the end, and having to retype the same family details across separate screens.",
+                    "Desk-Side Card Sorting & Paper Testing: Asked assessors at their desks to group casework tasks into natural piles (showing that checking documents and calculating household income belong together), then tested paper layouts and a working interactive prototype on their dual-screen computers."
+                ],
+                personas: [
+                    {
+                        name: "Jill (Age 36) — Core Assessor (3 Years Experience)",
+                        quote: "An error is a black mark against your name. Everything you do is monitored, and the systems make it so hard to be sure you haven't missed something.",
+                        detail: "Balances strict daily case targets against close quality checks; needed one clear timeline of everything that had happened on a student's account, linked family records, instant error warnings, and screens that matched paper application forms."
+                    },
+                    {
+                        name: "Llandudno & Senior Operations Assessors (Live Testing Feedback)",
+                        quote: "When I'm looking at paper sponsor forms, I need to see both parents side-by-side. The moment you put them in two columns on the screen, my job became twice as easy.",
+                        detail: "Confirmed that the side-by-side parent layout and working prototype felt intuitive straight away: “It's so much easier to use than LA Portal. Honestly, you wouldn't need much training at all—most of the things are completely straightforward.”"
+                    }
+                ],
+                keyInsight: "Putting Both Parents Side-by-Side: Our first design used a single top-to-bottom column, which seemed neat on screen—until we watched assessors test it on paper. Staff hold physical application forms in one hand while typing with the other, and paper forms show both parents side-by-side. Switching straight to a two-column layout matched how assessors already read paper forms, stopped endless scrolling, and doubled their data-entry speed.",
+                decisions: [
+                    "Delivered in Three Practical Steps: Planned improvements in sensible stages—starting with a focused first release ('The Skateboard') bringing notes, letters, and history onto one screen for Master's loans, followed by 'The Bicycle' to tidy up supporting forms, and 'The Vision' for a fully unified portal.",
+                    "One Combined Case Timeline: Brought scattered staff notes, sent letters, and account updates together into a single chronological feed so assessors can see the full story of an application in seconds.",
+                    "Side-by-Side Parent Details & Sticky Navigation: Placed both parents' income details side-by-side, added a clear left-hand menu that stays visible while scrolling, and used collapsible sections so long financial pages stay calm and scannable.",
+                    "Clear Guidance for Developers & Instant Error Checks: Annotated how sections should collapse once completed, how screens adapt to smaller monitors, and how instant field warnings catch typos on the spot rather than after submission."
+                ],
+                beforeState: "Jumping across two separate systems and dozens of tabs; single-column scrolling for parent details; mistakes only flagged after submitting; 67 out of 100 usability score and weeks of one-to-one training for new staff.",
+                afterState: "One combined customer view with linked family accounts and a single timeline; side-by-side parent comparison; instant error checks; usability score lifted to 73 (+6 points), new-starter training cut to a few hours, and adopted as the blueprint for undergraduate loans.",
+                reflection: "Designing internal workplace tools works best when screens match how people actually think and work—not how old databases are wired behind the scenes. Listening during early paper testing and switching to a side-by-side parent layout saved weeks of wasted effort, while in future sprints I would make completed sections stand out even more clearly so staff have total peace of mind before approving a loan.",
+                renderMockup: () => `
+                    <div class="bg-[#F3F2F1] p-5 rounded-2xl border border-[#E6E2D8]">
+                        <div class="bg-white rounded-xl border border-zinc-300 overflow-hidden">
+                            <div class="bg-[#0F4C5C] text-white px-4 py-2.5 flex items-center justify-between">
+                                <span class="text-xs font-semibold">Student Finance • Assess Platform</span>
+                                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white/15">Account: 98574327656I</span>
+                            </div>
+                            <div class="p-4 grid grid-cols-12 gap-3">
+                                <div class="col-span-5 bg-zinc-50 rounded-lg p-2.5 border border-zinc-200 space-y-1.5">
+                                    <div class="font-mono text-[10px] font-bold text-zinc-500">Combined Case History</div>
+                                    <div class="p-1.5 bg-white rounded border border-zinc-200 text-[11px] text-zinc-800">
+                                        <strong>UK Passport Checked</strong><br><span class="text-zinc-500">09/08 • Verified</span>
+                                    </div>
+                                    <div class="p-1.5 bg-white rounded border border-zinc-200 text-[11px] text-zinc-800">
+                                        <strong>Evidence Letter Sent</strong><br><span class="text-zinc-500">12/06 • Logged automatically</span>
+                                    </div>
+                                </div>
+                                <div class="col-span-7 bg-zinc-50 rounded-lg p-2.5 border border-zinc-200 space-y-2">
+                                    <div class="font-mono text-[10px] font-bold text-zinc-500">Side-by-Side Parent Details</div>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div class="p-2 bg-white rounded border border-zinc-200 text-[11px]">
+                                            <div class="font-bold text-zinc-900">Parent 1</div>
+                                            <div class="text-zinc-600 mt-0.5">Sahid Patal</div>
+                                            <div class="font-mono text-[10px] text-emerald-700 mt-1">✓ Income Verified</div>
+                                        </div>
+                                        <div class="p-2 bg-white rounded border border-zinc-200 text-[11px]">
+                                            <div class="font-bold text-zinc-900">Parent 2</div>
+                                            <div class="text-zinc-600 mt-0.5">Jaya Patal</div>
+                                            <div class="font-mono text-[10px] text-emerald-700 mt-1">✓ Income Verified</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                renderCardPreview: () => `
+                    <div class="bg-[#F3F2F1] p-4 rounded-2xl border border-[#E6E2D8] space-y-2.5">
+                        <div class="overflow-hidden rounded-xl border border-[#D6D1C4] bg-white">
+                            <img src="customer_info_edited copy.jpg" alt="Unified Student Profile View in the redesigned Student Finance Assess Platform" class="w-full h-56 object-cover object-top" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                            <div style="display:none;" class="p-4 space-y-2">
+                                <div class="bg-[#0F4C5C] text-white px-3 py-2 rounded-lg text-xs font-semibold">Student Finance • Assess Platform</div>
+                                <div class="text-xs font-bold text-zinc-900">Combined Case History & Side-by-Side Parent Details</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] font-mono text-zinc-600 px-1">
+                            <span>Unified Student Profile</span>
+                            <span>SLC • 73/100 Score (+6 Lift)</span>
+                        </div>
+                    </div>
+                `,
+                sectionMedia: {
+                    artifact: [
+                        {
+                            src: "customer_info_edited copy.jpg",
+                            alt: "Redesigned student profile showing linked family accounts, persistent left-hand navigation, and collapsible sections",
+                            caption: "Figure 1: Unified Student Profile — Bringing personal details, linked family accounts, and collapsible funding sections together on one clear screen."
+                        }
+                    ],
+                    context: [
+                        {
+                            src: "1*M7E3qwlh8MO-TEuyw2uXlw copy.jpg",
+                            alt: "Step-by-step application journeys mapped across a wall to spot delays and bottlenecks",
+                            caption: "Figure 2: Mapping the Application Journey — Tracing every step across a service wall to see where jumping between old systems slowed staff down."
+                        },
+                        {
+                            src: "IMG_7244 copy.jpg",
+                            alt: "Full service map connecting student, pre-assessment, core assessment, and contact centre teams",
+                            caption: "Figure 3: How Teams Hand Over Cases — Mapping how students, pre-assessors, core assessors, and helpline staff pass information between each other."
+                        }
+                    ],
+                    research: [
+                        {
+                            src: "IMG_6795 copy.jpg",
+                            alt: "Affinity wall grouping feedback from Darlington and Llandudno staff across contact, pre-assessment, and assessment",
+                            caption: "Figure 4: Grouping Staff Feedback — Organising observations from Darlington and Llandudno offices around hidden notes, document checks, and unclear case status."
+                        },
+                        {
+                            src: "IMG_6898 copy.jpg",
+                            alt: "Assessor sorting task cards at their desk during a live workstation session",
+                            caption: "Figure 5: Desk-Side Card Sorting — Watching assessors group tasks at their own desks, showing that document checks and income calculations belong together."
+                        }
+                    ],
+                    decisions: [
+                        {
+                            src: "IMG_6799 copy.jpg",
+                            alt: "Whiteboard review of usability issues across Application, Evidence, and History sections",
+                            caption: "Figure 6: Reviewing Everyday Friction — Pinpointing confusing labels, misplaced Save buttons, and scattered history across the old screens."
+                        },
+                        {
+                            src: "1*XL8J0GM07ZLv8cpCExLMBQ copy.jpg",
+                            alt: "Updating the future journey map with live testing feedback from assessors",
+                            caption: "Figure 7: Testing the Side-by-Side Parent Layout — Capturing live paper-testing feedback showing how placing both parents side-by-side matched physical forms."
+                        },
+                        {
+                            src: "1. Skateboard - STUDENT copy.jpg",
+                            alt: "First release prototype bringing notes, letters, history, and student details onto one screen",
+                            caption: "Figure 8: First Release Prototype ('The Skateboard') — Bringing notes, letters, case history, and student details onto one clean screen for the 19/20 Master's rollout."
+                        }
+                    ]
+                }
+            },
+            {
+                slug: "case-futurecast",
+                number: "04",
+                domain: "enterprise",
+                domainLabel: "Personal Finance & Mobile App",
+                client: "Deutsche Bank",
+                partners: "IBM Garage™ Team",
+                platform: "iPhone App • Rapid 2-Week Sprint",
+                role: "Senior UX Designer",
+                year: "2 Weeks (10-Day Rapid Sprint)",
+                timeline: "2 Weeks (10-Day Rapid Sprint)",
+                title: "Futurecast: Proactive Financial Guidance for Life's Major Transitions",
+                tldr: "Working alongside Deutsche Bank in a fast-paced 10-day sprint, I led workshops and designed a friendly mobile app that helps expectant parents see how a new baby will affect their monthly budget over five years—with 100% of testers understanding the impact within 5 seconds.",
+                metrics: [
+                    { value: "10 Days", label: "From First Idea to Working App" },
+                    { value: "3-Day Workshop", label: "Aligning Bank Leaders Around Real Families" },
+                    { value: "100% Clarity", label: "Understood Budget Impact in 5 Seconds" }
+                ],
+                renderMockup: () => `
+                    <!-- High-Fidelity Mockup Preview -->
+                    <div class="bg-[#F5EFEA] p-5 rounded-2xl border border-[#E6E2D8]">
+                        <div class="bg-white rounded-xl border border-zinc-300 overflow-hidden">
+                            <div class="bg-[#0B3954] text-white px-4 py-2.5 flex items-center justify-between">
+                                <span class="font-bold text-xs">futurecast <span class="font-normal text-sky-200">| New Born Child</span></span>
+                                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-white text-[#0B3954] font-bold">Year 1–5</span>
+                            </div>
+                            <div class="p-4 space-y-3">
+                                <div class="text-sm font-bold text-zinc-900">Your Monthly Spending Money</div>
+                                <div class="space-y-1">
+                                    <div class="flex justify-between text-xs">
+                                        <span class="font-mono text-zinc-600">Before Baby Arrives</span>
+                                        <span class="font-bold text-zinc-900">10,050 kr. (35% left)</span>
+                                    </div>
+                                    <div class="w-full h-3 bg-zinc-100 rounded overflow-hidden">
+                                        <div class="w-[72%] h-full bg-[#0B3954]"></div>
+                                    </div>
+                                </div>
+                                <div class="space-y-1">
+                                    <div class="flex justify-between text-xs">
+                                        <span class="font-mono text-zinc-600">After (Still in the Safe Zone)</span>
+                                        <span class="font-bold text-[#0B3954]">5,035 kr. (15% left)</span>
+                                    </div>
+                                    <div class="w-full h-3 bg-zinc-100 rounded overflow-hidden">
+                                        <div class="w-[46%] h-full bg-[#2A7B9B]"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                renderCardPreview: () => `
+                    <div class="bg-[#F5EFEA] p-4 rounded-2xl border border-[#E6E2D8] space-y-2.5">
+                        <div class="overflow-hidden rounded-xl border border-[#D6D1C4] bg-white">
+                            <img src="splashpage.jpg" alt="Futurecast Mobile Application — High-Fidelity UI & Life-Cycle Modelling Flows" class="w-full h-56 object-cover object-center" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                            <div style="display:none;" class="p-4 space-y-3">
+                                <div class="bg-[#0B3954] text-white px-3 py-2 rounded-lg flex items-center justify-between">
+                                    <span class="font-bold text-xs">futurecast | New Born Child</span>
+                                    <span class="font-mono text-[10px]">Year 1–5</span>
+                                </div>
+                                <div class="text-xs font-bold text-zinc-900">Before: 10,050 kr. → After: 5,035 kr.</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] font-mono text-zinc-600 px-1">
+                            <span>Mobile App Screens</span>
+                            <span>iPhone App • 10-Day Sprint</span>
+                        </div>
+                    </div>
+                `,
+                sectionMedia: {
+                    artifact: [
+                        {
+                            src: "splashpage.jpg",
+                            alt: "Futurecast Mobile Application — High-Fidelity UI & Life-Cycle Modelling Flows",
+                            caption: "Figure 1: Futurecast App Screens — Bringing together simple life-event choices, household income inputs, and clear monthly budget forecasts."
+                        }
+                    ],
+                    research: [
+                        {
+                            src: "enterprise design thinking.jpg",
+                            alt: "Three-Day Enterprise Design Thinking Workshop at IBM Garage",
+                            caption: "Figure 2: Three-Day Design Workshop — Bringing Deutsche Bank leaders and developers together to map everyday customer worries and agree on what to build first."
+                        },
+                        {
+                            src: "persona.jpg",
+                            alt: "Primary User Persona: Jim Berger",
+                            caption: "Figure 3: Meet Jim Berger — Grounding the app in the real life of an expectant father in Berlin juggling work shifts, family budgeting, and distrust of bank sales pitches."
+                        }
+                    ],
+                    decisions: [
+                        {
+                            src: "ideation.jpg",
+                            alt: "Diverge & Converge Ideation Wall with Big Idea Vignettes and Prioritisation Grid",
+                            caption: "Figure 4: Sketching & Prioritising Ideas — Grouping quick storyboards by what matters most to families and what could be built within our two-week sprint."
+                        },
+                        {
+                            src: "sketches.jpg",
+                            alt: "Exploratory Paper Wireframes & Flow Sketches",
+                            caption: "Figure 5: Early Paper Sketches — Exploring five-year timeline tabs and simple before-and-after spending bars before writing a single line of code."
+                        },
+                        {
+                            src: "mid fi wireframes.jpg",
+                            alt: "Mid-Fidelity Interactive Wireframe Flow in Figma",
+                            caption: "Figure 6: Interactive Wireframes in Figma — Mapping the five-step journey from picking a life event to seeing a personalised action plan."
+                        }
+                    ],
+                    reflection: [
+                        {
+                            src: "build. test. repeat.jpg",
+                            alt: "Extreme Programming & Continuous Usability Testing",
+                            caption: "Figure 7: Build, Test, Repeat — Working side by side with developers to put real working builds in front of users and improve the app every day."
+                        }
+                    ]
+                },
+                context: "Deutsche Bank asked the IBM Garage™—a small, fast-moving team of designers and developers—to build a working mobile app in just two weeks. The goal was to give everyday customers honest, practical financial guidance when big life moments happen, like welcoming a new baby or buying a first home.",
+                problem: "Most banking apps only look backwards—showing past card payments and bank balances, which offers little help when a family is planning for something big. Busy parents rarely have time during the working day to ring a branch, worry about whether they can afford parental leave or childcare, and are understandably wary that a bank will try to sell them financial products they do not need.",
+                researchMethods: [
+                    "Led a three-day workshop with Deutsche Bank leaders and developers—using empathy maps, current-vs-future customer journeys, and plain-English goals to focus on real family needs.",
+                    "Created our main customer profile, Jim Berger (39, a full-time electrician in Berlin with two young sons and a baby girl on the way), asking: 'How might we help Jim understand how having another child will affect his family's money, while showing him the bank is genuinely helping rather than selling?'",
+                    "Ran quick sketching sessions ('Big Idea Vignettes') and voted on ideas by customer value and build speed so developers could start coding a working app within 72 hours."
+                ],
+                personas: [
+                    {
+                        name: "Jim Berger (Age 39) — Electrician, Husband & Expectant Father (Berlin)",
+                        quote: "How might we help Jim understand how having another child will affect his family's money, while showing him the bank is genuinely helping rather than selling?",
+                        detail: "Father of two young boys expecting a baby girl; has no time during work shifts to phone the bank, struggles to plan long-term budgets, and is suspicious of banks pushing unwanted products."
+                    }
+                ],
+                breakthrough: "Testing real working screens with users showed that pairing a simple before-and-after spending bar (10,050 kr. → 5,035 kr.) with a reassuring 'Safe Zone' marker and a practical Action Plan stopped budget panic and removed sales scepticism—100% of testers understood their new monthly budget within 5 seconds, and 85% clicked through to explore their tailored action plan.",
+                keyInsight: "Testing real working screens with users showed that pairing a simple before-and-after spending bar (10,050 kr. → 5,035 kr.) with a reassuring 'Safe Zone' marker and a practical Action Plan stopped budget panic and removed sales scepticism—100% of testers understood their new monthly budget within 5 seconds, and 85% clicked through to explore their tailored action plan.",
+                decisions: [
+                    "Designed a clear five-screen flow in Figma: (1) Pick a life event, (2) See typical baby and childcare costs, (3) Enter household salaries, (4) Compare monthly spending money across Years 1 to 5, and (5) Read a tailored Action Plan.",
+                    "Replaced fiddly mobile radio buttons with easy-to-tap plus/minus steppers for family size after watching testers use the live app.",
+                    "Added a visual 'Sweet Spot' safety marker on the budget bar so expectant parents could see straight away that their finances were still in a healthy range."
+                ],
+                beforeItems: [
+                    "Bank apps that only show past spending and give zero help for upcoming life changes.",
+                    "Confusing financial maths leaving parents unsure if they can afford parental leave or childcare.",
+                    "Deep suspicion that asking a bank for advice will lead to a pushy sales pitch."
+                ],
+                afterItems: [
+                    "100% of tested users understood how much monthly spending money they would have within 5 seconds.",
+                    "Five-year interactive forecast with easy tap controls and a reassuring 'Sweet Spot' safety guide.",
+                    "85% of testers explored their personalised Action Plan with zero complaints of sales pressure."
+                ],
+                outcomes: [
+                    "Built and tested a working iPhone app in just 10 working days, giving Deutsche Bank leaders the confidence to invest further in life-event banking.",
+                    "Proved that helping customers plan ahead for real life milestones builds far stronger trust than traditional banking screens.",
+                    "Handed over a reusable set of screens and design patterns that saved months of future development time."
+                ],
+                beforeState: "Bank apps that only show past spending and give zero help for upcoming life changes; confusing financial maths leaving parents unsure if they can afford parental leave or childcare; deep suspicion of pushy sales pitches.",
+                afterState: "100% of tested users understood their new monthly spending money within 5 seconds; five-year forecast with easy tap controls and a reassuring 'Sweet Spot' safety guide; 85% explored their personalised Action Plan with zero sales pressure.",
+                reflection: "Delivering a working, user-tested iPhone app in just 10 days showed how closely pairing design with live development keeps everyone focused on what truly matters to people. By turning intimidating financial calculations into simple visual comparisons and honest, pressure-free advice, we helped Deutsche Bank see how everyday banking can support families through life's biggest moments."
+            },
+            {
+                slug: "case-connect",
+                number: "05",
+                domain: "iot",
+                domainLabel: "Smart Home & Mobile App",
+                client: "IBM & Samsung",
+                partners: "5-Person Design & Engineering Team • IBM & Samsung Stakeholders",
+                platform: "iOS Mobile App (Adobe XD, Illustrator, Miro, Paper Prototyping)",
+                role: "Lead UX/UI Designer (App Structure, Wireframing, Testing & Visual Design)",
+                timeline: "8-Week Sprint • Proof of Concept",
+                title: "Connect: Smart Home Appliance Mobile Experience",
+                tldr: "Turned confusing smart-appliance data into a calm, friendly washing machine app for IBM and Samsung—featuring quick 3-step QR code setup, a familiar dial-style wash tracker, 15-day early warnings before parts wear out, and clear energy-saving tips.",
+                metrics: [
+                    { value: "Familiar Dial UI", label: "Inspired by Real Machine Dials" },
+                    { value: "3-Step Setup", label: "Quick QR Code Pairing" },
+                    { value: "Early Warnings", label: "15-Day Advance Repair Booking" }
+                ],
+                context: "IBM wanted to show Samsung how smart home appliances could create genuine, everyday value for customers—not just show off clever cloud technology. Working as Lead UX/UI Designer in a five-person team over an eight-week sprint, I shaped the app's structure, wireframes, user testing, and visual design to reimagine how people set up, monitor, and care for a connected washing machine.",
+                problem: "Most smart appliances fail to win people over because setting them up feels like a chore—requiring manual Wi-Fi settings, IP addresses, and tiny serial numbers. Once connected, existing apps either send unhelpful pings ('wash finished') or overwhelm people with raw technical readings, leaving households blindsided by sudden, expensive breakdowns.",
+                researchMethods: [
+                    "Followed a five-step human-centred design process: Understanding business and home needs, Defining the real user problem, Sketching and mapping key journeys, Building paper and interactive prototypes, and Testing with real people.",
+                    "Facilitated a '5 Whys' team workshop to shift the focus from showing off IBM's technology to helping everyday homeowners prevent stressful breakdowns and extend the life of their appliances.",
+                    "Mapped what people currently do, think, and feel when setting up a smart appliance, then designed a simpler 'first-time' journey that keeps daily controls front and centre.",
+                    "Ran full-wall paper walkthroughs and quick guerrilla testing sessions—asking colleagues to sketch and vote on icons so every symbol made sense at a glance."
+                ],
+                personas: [
+                    {
+                        name: "Everyday Homeowner (Before vs. After Experience)",
+                        quote: "Quick testing in the studio proved invaluable: a spanner icon made people think 'something is broken right now', whereas a medical cross inside a toolbox clearly said 'health checkup and preventative care'—matching our goal of catching issues early.",
+                        detail: "Moves from frustrating Wi-Fi setup and surprise repair bills to effortless QR code pairing, an easy-to-read wash progress dial, and friendly early alerts before a part fails."
+                    }
+                ],
+                keyInsight: "Familiar Controls & Calm, Honest Guidance: Turning the physical dial on a real washing machine into a digital progress ring made the app feel immediately familiar. Just as importantly, giving people clear context—such as '15 days before your drum needs replacing' alongside a one-tap repair booking—built trust instead of causing panic.",
+                decisions: [
+                    "Organised the app around four clear areas: Simple Setup (social sign-in and QR scan), Live Wash Status, Energy & Running Costs, and Appliance Health & Care.",
+                    "Quick 3-Step QR Code Setup: Replaced confusing connection jargon (changing 'Initiate BLE Gateway Pair' to 'Scan QR code to auto-fill details') so scanning a sticker inside the machine door sets everything up in seconds.",
+                    "Familiar Circular Wash Dial: Designed a colour-coded dial showing each stage of the wash (Wash, Rinse, Drain, Spin), a live countdown ('20 mins 10 secs left'), a clear 'Stop wash' button, and a 'Locked Door' badge so nobody tries to open the machine mid-cycle.",
+                    "15-Day Early Maintenance & Energy Tips: Used machine health checks to warn owners 15 days before drum parts wear out—offering a one-tap button to book a manufacturer callback within the hour—alongside simple weekly wash stats and an A+ efficiency score."
+                ],
+                beforeState: "Fiddly manual Wi-Fi setup, confusing sensor numbers, a spanner icon that implied something was already broken, unhelpful 'cycle done' alerts, and unexpected breakdowns.",
+                afterState: "Quick 3-step QR code setup, a familiar circular wash dial with door-lock safety, clear health-check icons, 15-day early repair booking, and easy-to-read energy tips.",
+                reflection: "Delivered as a working interactive prototype for IBM's executive presentations with Samsung, this project reinforced three simple rules: turn raw data into practical everyday decisions, explain early warnings clearly so people feel supported rather than alarmed, and base digital controls on familiar real-world objects.",
+                renderMockup: () => `
+                    <div class="bg-[#E8EEF5] p-5 rounded-2xl border border-[#E6E2D8]">
+                        <div class="bg-[#162133] text-white rounded-xl border border-slate-700 overflow-hidden">
+                            <div class="px-4 py-2.5 bg-[#0F1726] flex items-center justify-between border-b border-slate-800">
+                                <span class="text-xs font-semibold">Connect • Kitchen Washing Machine</span>
+                                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">🔒 Door Locked</span>
+                            </div>
+                            <div class="p-4 grid grid-cols-12 gap-3 items-center">
+                                <div class="col-span-5 flex flex-col items-center justify-center">
+                                    <div class="relative w-24 h-24 rounded-full border-4 border-purple-500/40 flex items-center justify-center bg-[#1E2C44]">
+                                        <svg class="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 100 100">
+                                            <circle cx="50" cy="50" r="42" fill="none" stroke="#8B5CF6" stroke-width="8" stroke-dasharray="195 264" stroke-linecap="round" />
+                                        </svg>
+                                        <div class="text-center z-10">
+                                            <div class="text-[9px] text-purple-300">Stage</div>
+                                            <div class="text-xs font-bold text-white">Draining</div>
+                                            <div class="font-mono text-[9px] text-slate-300">20m 10s</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-span-7 space-y-2">
+                                    <div class="p-2.5 rounded-lg bg-amber-500/15 border border-amber-400/40">
+                                        <div class="text-[10px] font-mono text-amber-300">Health Check • 15 Days</div>
+                                        <div class="text-xs text-slate-100 mt-0.5">Drum part showing wear. Manufacturer notified to arrange a repair.</div>
+                                    </div>
+                                    <div class="flex items-center justify-between text-xs bg-slate-800/80 px-3 py-1.5 rounded-lg">
+                                        <span class="text-slate-300">Energy Rating</span>
+                                        <span class="font-mono font-bold text-emerald-400">75% • A+ Efficient</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                renderCardPreview: () => `
+                    <div class="bg-[#E8EEF5] p-4 rounded-2xl border border-[#E6E2D8] space-y-2.5">
+                        <div class="overflow-hidden rounded-xl border border-[#D6D1C4] bg-white">
+                            <img src="connect_banner_bg.jpg" alt="Connect Smart Home Mobile App showing quick setup, wash dial, and early repair alerts" class="w-full h-56 object-cover object-center" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                            <div style="display:none;" class="p-4 space-y-2">
+                                <div class="bg-[#162133] text-white px-3 py-2 rounded-lg text-xs font-semibold">Connect • Smart Washing Machine</div>
+                                <div class="text-xs font-bold text-zinc-900">Circular Wash Dial & Early Repair Alerts</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] font-mono text-zinc-600 px-1">
+                            <span>Smart Home App</span>
+                            <span>IBM & Samsung • 8-Week Sprint</span>
+                        </div>
+                    </div>
+                `,
+                sectionMedia: {
+                    artifact: [
+                        {
+                            src: "connect_banner_bg.jpg",
+                            alt: "High-fidelity screens for the Connect mobile app showing welcome onboarding, QR pairing, circular wash dial, and early maintenance alerts",
+                            caption: "Figure 1: Connect Mobile App — Bringing together quick QR code setup, a familiar circular wash tracker, and calm early maintenance alerts."
+                        }
+                    ],
+                    context: [
+                        {
+                            src: "business objectivies.jpg",
+                            alt: "Three Pillars diagram balancing Business Goals, Technical Realities, and Homeowner Needs",
+                            caption: "Figure 2: Balancing Three Needs — Aligning IBM and Samsung's commercial goals, smart-appliance capabilities, and what everyday homeowners actually find useful."
+                        }
+                    ],
+                    research: [
+                        {
+                            src: "defining the problem.jpg",
+                            alt: "Studio workshop session using the 5 Whys exercise to reframe a business brief into a human-centred problem",
+                            caption: "Figure 3: Reframing the Problem — Using a '5 Whys' studio workshop to shift from showing off technology to helping homeowners avoid stressful breakdowns."
+                        },
+                        {
+                            src: "focus on users.jpg",
+                            alt: "Whiteboard journey mapping comparing current setup frustrations with the calmer Connect app experience",
+                            caption: "Figure 4: Mapping the Homeowner Journey — Capturing what people do, think, and feel when moving from frustrating appliance setup to an effortless experience."
+                        }
+                    ],
+                    decisions: [
+                        {
+                            src: "concept map.jpg",
+                            alt: "App Structure and First-Time User Journey Map showing how onboarding flows into the four main app sections",
+                            caption: "Figure 5: App Structure & First-Time Journey — Mapping a straightforward setup path into four everyday sections: Status, Energy, Health, and Settings."
+                        },
+                        {
+                            src: "demo walkthrough.jpg",
+                            alt: "Full-wall paper wireframes and sticky-note walkthrough in the design studio",
+                            caption: "Figure 6: Studio Wall Walkthrough — Testing screen transitions on paper to simplify technical wording and add door-lock safety reminders."
+                        },
+                        {
+                            src: "guerrilla testing.jpg",
+                            alt: "Colleagues sketching and voting on icons during quick studio testing sessions",
+                            caption: "Figure 7: Quick Icon Testing — Sketching and voting on symbols with studio colleagues to make sure 'health check' and 'energy' icons were understood at a glance."
+                        }
+                    ]
+                }
+            }
+        ];
+
+        let currentWorkFilter = 'all';
+
+        /**
+         * Traditional Multi-Page Router
+         */
+        function navigateTo(route, workFilter = 'all') {
+            currentWorkFilter = workFilter;
+            window.location.hash = route;
+            renderRoute(route);
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+
+        function renderRoute(rawHash) {
+            const route = (rawHash || '#home').replace('#', '') || 'home';
+            const root = document.getElementById('page-root');
+
+            // Highlight active navigation link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                const target = link.dataset.nav;
+                const isCaseStudy = route.startsWith('case-');
+                const isActive = (target === route) || (target === 'work' && isCaseStudy);
+                if (isActive) {
+                    link.className = 'nav-link px-3 py-1.5 rounded-lg bg-[#1F1F1D] text-[#FAF8F3] font-semibold';
+                } else {
+                    link.className = 'nav-link px-2.5 py-1.5 rounded-lg text-zinc-700 hover:text-[#1F1F1D] font-semibold';
+                }
+            });
+
+            if (route === 'work') {
+                root.innerHTML = renderWorkPage(currentWorkFilter);
+            } else if (route === 'ai-workflow') {
+                root.innerHTML = renderAIWorkflowPage();
+            } else if (route === 'about') {
+                root.innerHTML = renderAboutPage();
+            } else if (route === 'cv') {
+                root.innerHTML = renderCVPage();
+            } else if (route.startsWith('case-')) {
+                const csIndex = caseStudiesData.findIndex(c => c.slug === route);
+                if (csIndex !== -1) {
+                    root.innerHTML = renderSingleCaseStudyPage(csIndex);
+                } else {
+                    root.innerHTML = renderHomePage();
+                }
+            } else {
+                root.innerHTML = renderHomePage();
+            }
+        }
+
+        /**
+         * PAGE 1: HOME PAGE
+         */
+        function renderHomePage() {
+            return `
+                <div class="space-y-14">
+                    <!-- Hero Section -->
+                    <section class="pb-12 border-b border-[#E6E2D8] space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E6E2D8] text-xs font-semibold text-zinc-800">
+                            <span class="w-2 h-2 rounded-full bg-emerald-700"></span>
+                            <span>UX Design Consultant • 15 Years Experience</span>
+                        </div>
+
+                        <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#1F1F1D] leading-[1.15] max-w-4xl">
+                            Translating complex enterprise & public-sector ecosystems into scalable, human-centred services.
+                        </h1>
+
+                        <div class="space-y-4 max-w-[65ch] text-base sm:text-lg text-zinc-800">
+                            <p>
+                                <strong>Who I am:</strong> UX Design Leader with 15 years of experience delivering high-fidelity digital products across enterprise, multi-business, and public sector environments.
+                            </p>
+                            <p>
+                                <strong>How I work:</strong> Grounded in core UX fundamentals, I lead cross-organisational design strategies, coach cross-functional teams in design thinking, and bridge commercial strategy with dev-ready technical execution.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <a href="#work" onclick="navigateTo('work'); return false;" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#1F1F1D] text-[#FAF8F3] text-sm font-semibold hover:bg-zinc-800">
+                                <span>View All 5 Case Studies</span>
+                                <span>→</span>
+                            </a>
+                            <a href="#ai-workflow" onclick="navigateTo('ai-workflow'); return false;" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-[#D6D1C4] text-[#1F1F1D] text-sm font-semibold hover:border-[#1F1F1D]">
+                                <span>How I Use AI Daily</span>
+                            </a>
+                            <a href="#cv" onclick="navigateTo('cv'); return false;" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-[#D6D1C4] text-[#1F1F1D] text-sm font-semibold hover:border-[#1F1F1D]">
+                                <span>CV</span>
+                            </a>
+                        </div>
+                    </section>
+
+                    <!-- Selected Case Studies Directory -->
+                    <section class="space-y-8">
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                            <div>
+                                <div class="font-mono text-xs text-zinc-500 mb-1">Selected Case Studies (01 — 05)</div>
+                                <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#1F1F1D]">
+                                    Case Study Index
+                                </h2>
+                            </div>
+                            <a href="#work" onclick="navigateTo('work'); return false;" class="text-sm font-semibold text-[#1F1F1D] underline underline-offset-4 hover:text-zinc-600">
+                                Filter by sector on Work page →
+                            </a>
+                        </div>
+
+                        <div class="space-y-6">
+                            ${caseStudiesData.map(cs => renderCaseStudyIndexCard(cs)).join('')}
+                        </div>
+                    </section>
+                </div>
+            `;
+        }
+
+        /**
+         * PAGE 2: WORK INDEX PAGE (With Domain Filter Links)
+         */
+        function renderWorkPage(filter = 'all') {
+            const filtered = filter === 'all'
+                ? caseStudiesData
+                : caseStudiesData.filter(cs => cs.domain === filter);
+
+            const filterButtons = [
+                { id: 'all', label: 'All Case Studies (5)' },
+                { id: 'public', label: 'Public Sector & Gov (3)' },
+                { id: 'enterprise', label: 'FinTech & Enterprise (1)' },
+                { id: 'iot', label: 'Smart Home & Mobile (1)' }
+            ];
+
+            return `
+                <div class="space-y-10">
+                    <!-- Breadcrumb -->
+                    <nav aria-label="Breadcrumb" class="text-xs font-mono text-zinc-600">
+                        <a href="#home" onclick="navigateTo('home'); return false;" class="underline">Home</a> / <span>Work (5 Case Studies)</span>
+                    </nav>
+
+                    <div class="space-y-4 max-w-[65ch]">
+                        <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#1F1F1D]">
+                            Selected Case Studies
+                        </h1>
+                        <p class="text-base text-zinc-800">
+                            Each case study below opens as a dedicated full-page breakdown covering problem framing, field research, user personas, key architectural decisions, and measurable outcomes.
+                        </p>
+                    </div>
+
+                    <!-- Traditional Filter Bar -->
+                    <div class="flex flex-wrap items-center gap-2 pb-4 border-b border-[#E6E2D8]">
+                        <span class="text-xs font-semibold text-zinc-600 mr-2">Filter by sector:</span>
+                        ${filterButtons.map(btn => `
+                            <button onclick="navigateTo('work', '${btn.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
+                                filter === btn.id
+                                    ? 'bg-[#1F1F1D] text-[#FAF8F3] border-[#1F1F1D]'
+                                    : 'bg-white text-zinc-800 border-[#D6D1C4] hover:border-[#1F1F1D]'
+                            }">
+                                ${btn.label}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div class="space-y-6">
+                        ${filtered.map(cs => renderCaseStudyIndexCard(cs)).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        /**
+         * Shared Case Study Index Card (With "In Short" TL;DR box)
+         */
+        function renderCaseStudyIndexCard(cs) {
+            return `
+                <article class="bg-white rounded-3xl border border-[#E6E2D8] p-6 sm:p-8 space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="flex flex-wrap items-center gap-2 text-xs">
+                                <span class="font-mono font-bold px-2.5 py-0.5 rounded bg-[#1F1F1D] text-[#FAF8F3]">${cs.number}</span>
+                                <span class="font-semibold text-zinc-900">${cs.client}</span>
+                                <span class="text-zinc-500">• ${cs.domainLabel}</span>
+                            </div>
+
+                            <h3 class="font-display text-xl sm:text-2xl font-bold text-[#1F1F1D] leading-snug">
+                                <a href="#${cs.slug}" onclick="navigateTo('${cs.slug}'); return false;" class="hover:underline underline-offset-4">
+                                    ${cs.title}
+                                </a>
+                            </h3>
+
+                            <!-- TL;DR / In Short Box for Immediate Scannability -->
+                            <div class="p-4 rounded-xl bg-[#FAF8F3] border-l-4 border-[#1F1F1D] max-w-[65ch]">
+                                <div class="font-mono text-[11px] font-bold text-zinc-600 mb-1">In Short (TL;DR)</div>
+                                <p class="text-sm text-[#1F1F1D]">${cs.tldr}</p>
+                            </div>
+
+                            <!-- 3 Key Metrics -->
+                            <div class="grid grid-cols-3 gap-4 pt-2">
+                                ${cs.metrics.map(m => `
+                                    <div>
+                                        <div class="font-display text-base sm:text-lg font-bold text-[#1F1F1D]">${m.value}</div>
+                                        <div class="text-xs text-zinc-600">${m.label}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+
+                            <div class="pt-2">
+                                <a href="#${cs.slug}" onclick="navigateTo('${cs.slug}'); return false;" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1F1F1D] text-[#FAF8F3] text-xs sm:text-sm font-semibold hover:bg-zinc-800">
+                                    <span>Read Case Study ${cs.number} Page</span>
+                                    <span>→</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5">
+                            ${cs.renderCardPreview ? cs.renderCardPreview() : cs.renderMockup()}
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        /**
+         * Helper to render captioned, click-to-enlarge figure grids inside a Case Study section
+         */
+        function renderFigureGallery(figures) {
+            if (!figures || !figures.length) return '';
+            const gridCols = figures.length === 1 ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2';
+            return `
+                <div class="grid ${gridCols} gap-5 pt-2">
+                    ${figures.map(fig => {
+                        const safeSrc = fig.src.replace(/'/g, "\\'");
+                        const safeCaption = fig.caption.replace(/'/g, "\\'");
+                        return `
+                            <figure class="bg-white rounded-2xl border border-[#E6E2D8] overflow-hidden flex flex-col justify-between">
+                                <button type="button" onclick="openLightbox('${safeSrc}', '${safeCaption}')" class="group relative block w-full text-left bg-[#F2EFE7] overflow-hidden border-b border-[#E6E2D8] focus:outline-none">
+                                    <img src="${fig.src}" alt="${fig.alt}" loading="lazy" class="w-full h-auto object-contain max-h-80 mx-auto" onerror="this.closest('figure').style.display='none'" />
+                                    <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-[#1F1F1D]/90 text-[#FAF8F3] font-mono text-[11px] font-semibold">
+                                        Enlarge ⤢
+                                    </span>
+                                </button>
+                                <figcaption class="p-4 text-xs sm:text-sm text-zinc-700 leading-relaxed">
+                                    ${fig.caption}
+                                </figcaption>
+                            </figure>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        /**
+         * PAGE 3: DEDICATED FULL CASE STUDY PAGE (With In-Page Jump Links & Next/Prev Page Links)
+         */
+        function renderSingleCaseStudyPage(index) {
+            const cs = caseStudiesData[index];
+            const prevCs = caseStudiesData[(index - 1 + caseStudiesData.length) % caseStudiesData.length];
+            const nextCs = caseStudiesData[(index + 1) % caseStudiesData.length];
+            const media = cs.sectionMedia || {};
+
+            return `
+                <article class="space-y-10">
+                    <!-- Breadcrumb -->
+                    <nav aria-label="Breadcrumb" class="text-xs font-mono text-zinc-600 flex flex-wrap items-center gap-2">
+                        <a href="#home" onclick="navigateTo('home'); return false;" class="underline">Home</a>
+                        <span>/</span>
+                        <a href="#work" onclick="navigateTo('work'); return false;" class="underline">Work</a>
+                        <span>/</span>
+                        <span class="text-[#1F1F1D] font-semibold">Case Study ${cs.number}</span>
+                    </nav>
+
+                    <!-- Page Header -->
+                    <header class="space-y-5 pb-8 border-b border-[#E6E2D8]">
+                        <div class="flex flex-wrap items-center gap-2.5 text-xs">
+                            <span class="px-3 py-1 rounded-full bg-[#1F1F1D] text-[#FAF8F3] font-semibold">Case Study ${cs.number} of 05</span>
+                            <span class="px-3 py-1 rounded-full bg-white border border-[#E6E2D8] font-semibold text-zinc-800">${cs.client}</span>
+                            <span class="text-zinc-600 font-medium">${cs.domainLabel}</span>
+                        </div>
+
+                        <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#1F1F1D] leading-tight max-w-4xl">
+                            ${cs.title}
+                        </h1>
+
+                        <!-- TL;DR Summary Box -->
+                        <div class="p-5 rounded-2xl bg-amber-50/80 border border-amber-300 max-w-[68ch]">
+                            <div class="font-mono text-xs font-bold text-amber-950 mb-1">In Short (TL;DR Summary)</div>
+                            <p class="text-base text-[#1F1F1D] font-medium">${cs.tldr}</p>
+                        </div>
+
+                        <!-- Metadata Grid -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-5 rounded-2xl bg-white border border-[#E6E2D8]">
+                            <div>
+                                <div class="font-mono text-[11px] text-zinc-500">Role</div>
+                                <div class="text-sm font-bold text-[#1F1F1D] mt-0.5">${cs.role}</div>
+                            </div>
+                            <div>
+                                <div class="font-mono text-[11px] text-zinc-500">Timeline</div>
+                                <div class="text-sm font-bold text-[#1F1F1D] mt-0.5">${cs.timeline}</div>
+                            </div>
+                            <div>
+                                <div class="font-mono text-[11px] text-zinc-500">Partners</div>
+                                <div class="text-sm font-bold text-[#1F1F1D] mt-0.5">${cs.partners}</div>
+                            </div>
+                            <div>
+                                <div class="font-mono text-[11px] text-zinc-500">Platform & Standards</div>
+                                <div class="text-sm font-bold text-[#1F1F1D] mt-0.5">${cs.platform}</div>
+                            </div>
+                        </div>
+
+                        <!-- Key Metrics Banner -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-6 rounded-2xl bg-[#1F1F1D] text-[#FAF8F3]">
+                            ${cs.metrics.map(m => `
+                                <div>
+                                    <div class="font-display text-2xl sm:text-3xl font-bold">${m.value}</div>
+                                    <div class="font-mono text-xs text-zinc-300 mt-1">${m.label}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </header>
+
+                    <!-- Two-Column Traditional Document Layout: Sticky TOC + Structured Sections -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                        <!-- Left Table of Contents -->
+                        <aside class="lg:col-span-3 bg-white rounded-2xl border border-[#E6E2D8] p-5 space-y-3 lg:sticky lg:top-6">
+                            <div class="font-mono text-xs font-bold text-zinc-500">On This Page</div>
+                            <ol class="space-y-2 text-xs font-semibold text-zinc-800">
+                                <li><a href="#sec-artifact" class="hover:underline">01. Product Interface Preview</a></li>
+                                <li><a href="#sec-context" class="hover:underline">02. Context & The Problem</a></li>
+                                <li><a href="#sec-research" class="hover:underline">03. Discovery & Personas</a></li>
+                                <li><a href="#sec-decisions" class="hover:underline">04. Strategy & Key Decisions</a></li>
+                                <li><a href="#sec-comparison" class="hover:underline">05. Before vs. After</a></li>
+                                <li><a href="#sec-reflection" class="hover:underline">06. Reflection & Takeaways</a></li>
+                            </ol>
+                        </aside>
+
+                        <!-- Right Document Body -->
+                        <div class="lg:col-span-9 space-y-10">
+                            <!-- 01. Product Artefact Preview -->
+                            <section id="sec-artifact" class="space-y-4">
+                                <h2 class="font-display text-xl font-bold text-[#1F1F1D]">01. Product Interface & Architecture Preview</h2>
+                                ${media.artifact ? renderFigureGallery(media.artifact) : ''}
+                                ${cs.renderMockup()}
+                            </section>
+
+                            <!-- 02. Context & The Problem -->
+                            <section id="sec-context" class="space-y-4">
+                                <h2 class="font-display text-xl font-bold text-[#1F1F1D]">02. Organisational Context & The Problem</h2>
+                                <div class="p-6 rounded-2xl bg-white border border-[#E6E2D8] space-y-4 max-w-[65ch]">
+                                    <div>
+                                        <h3 class="font-mono text-xs font-bold text-zinc-500 mb-1">The Context</h3>
+                                        <p class="text-base text-zinc-800">${cs.context}</p>
+                                    </div>
+                                    <div class="pt-4 border-t border-[#E6E2D8]">
+                                        <h3 class="font-mono text-xs font-bold text-zinc-500 mb-1">The Core Problem</h3>
+                                        <p class="text-base text-zinc-800">${cs.problem}</p>
+                                    </div>
+                                </div>
+                                ${media.context ? renderFigureGallery(media.context) : ''}
+                            </section>
+
+                            <!-- 03. Discovery Research & Personas -->
+                            <section id="sec-research" class="space-y-4">
+                                <h2 class="font-display text-xl font-bold text-[#1F1F1D]">03. Discovery Research & User Personas</h2>
+                                
+                                <div class="p-6 rounded-2xl bg-white border border-[#E6E2D8] space-y-3 max-w-[65ch]">
+                                    <h3 class="font-mono text-xs font-bold text-zinc-500">Research Methods Executed</h3>
+                                    <ul class="space-y-2.5 text-base text-zinc-800">
+                                        ${cs.researchMethods.map(rm => `
+                                            <li class="flex items-start gap-2.5">
+                                                <span class="font-mono font-bold text-[#1F1F1D]">•</span>
+                                                <span>${rm}</span>
+                                            </li>
+                                        `).join('')}
+                                    </ul>
+                                </div>
+
+                                ${media.research ? renderFigureGallery(media.research) : ''}
+
+                                <div class="grid grid-cols-1 ${cs.personas.length > 1 ? 'md:grid-cols-2' : ''} gap-5">
+                                    ${cs.personas.map(p => `
+                                        <div class="p-6 rounded-2xl bg-white border border-[#E6E2D8] space-y-3">
+                                            <div class="font-mono text-xs font-bold text-zinc-500">User Archetype</div>
+                                            <div class="font-display text-base font-bold text-[#1F1F1D]">${p.name}</div>
+                                            <blockquote class="pl-4 border-l-4 border-[#1F1F1D] text-base text-zinc-900 font-medium">
+                                                "${p.quote}"
+                                            </blockquote>
+                                            <p class="text-sm text-zinc-700 pt-2 border-t border-zinc-100">${p.detail}</p>
+                                        </div>
+                                    `).join('')}
+                                </div>
+
+                                <!-- Breakthrough Insight Box -->
+                                <div class="p-6 rounded-2xl bg-amber-50/80 border border-amber-300 max-w-[65ch]">
+                                    <div class="font-mono text-xs font-bold text-amber-950 mb-1">Breakthrough UX Insight</div>
+                                    <p class="text-base text-[#1F1F1D] font-medium">${cs.keyInsight}</p>
+                                </div>
+                            </section>
+
+                            <!-- 04. Strategy & Key Decisions -->
+                            <section id="sec-decisions" class="space-y-4">
+                                <h2 class="font-display text-xl font-bold text-[#1F1F1D]">04. Strategy & Key Design Decisions</h2>
+                                <div class="space-y-3 max-w-[65ch]">
+                                    ${cs.decisions.map((dec, idx) => `
+                                        <div class="p-5 rounded-2xl bg-white border border-[#E6E2D8] flex items-start gap-3.5">
+                                            <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-[#1F1F1D] text-[#FAF8F3] shrink-0">0${idx + 1}</span>
+                                            <p class="text-base text-zinc-800">${dec}</p>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                ${media.decisions ? renderFigureGallery(media.decisions) : ''}
+                            </section>
+
+                            <!-- 05. Side-by-Side Before vs. After Comparison (Static & Clear) -->
+                            <section id="sec-comparison" class="space-y-4">
+                                <h2 class="font-display text-xl font-bold text-[#1F1F1D]">05. Before vs. After Transformation</h2>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                    <div class="p-6 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-2">
+                                        <div class="font-mono text-xs font-bold text-rose-900">✕ Before (Legacy State)</div>
+                                        <p class="text-base text-zinc-900">${cs.beforeState}</p>
+                                    </div>
+                                    <div class="p-6 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+                                        <div class="font-mono text-xs font-bold text-emerald-900">✓ After (Redesigned Solution)</div>
+                                        <p class="text-base text-zinc-900">${cs.afterState}</p>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- 06. Reflection & Takeaways -->
+                            <section id="sec-reflection" class="space-y-4">
+                                <h2 class="font-display text-xl font-bold text-[#1F1F1D]">06. Reflection & Practice Takeaways</h2>
+                                <div class="p-6 rounded-2xl bg-white border border-[#E6E2D8] max-w-[65ch]">
+                                    <p class="text-base text-zinc-800">${cs.reflection}</p>
+                                </div>
+                                ${media.reflection ? renderFigureGallery(media.reflection) : ''}
+                            </section>
+                        </div>
+                    </div>
+
+                    <!-- Traditional Page-to-Page Pagination Footer -->
+                    <nav aria-label="Case Study Pagination" class="pt-8 border-t border-[#E6E2D8] grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <a href="#${prevCs.slug}" onclick="navigateTo('${prevCs.slug}'); return false;" class="p-5 rounded-2xl bg-white border border-[#E6E2D8] hover:border-[#1F1F1D] transition-colors">
+                            <div class="font-mono text-xs text-zinc-500">← Previous Case Study (${prevCs.number})</div>
+                            <div class="font-display text-base font-bold text-[#1F1F1D] mt-1">${prevCs.title}</div>
+                        </a>
+                        <a href="#${nextCs.slug}" onclick="navigateTo('${nextCs.slug}'); return false;" class="p-5 rounded-2xl bg-white border border-[#E6E2D8] hover:border-[#1F1F1D] transition-colors sm:text-right">
+                            <div class="font-mono text-xs text-zinc-500">Next Case Study (${nextCs.number}) →</div>
+                            <div class="font-display text-base font-bold text-[#1F1F1D] mt-1">${nextCs.title}</div>
+                        </a>
+                    </nav>
+                </article>
+            `;
+        }
+
+        /**
+         * PAGE 4: AI WORKFLOW PAGE
+         */
+        function renderAIWorkflowPage() {
+            return `
+                <div class="space-y-12">
+                    <nav aria-label="Breadcrumb" class="text-xs font-mono text-zinc-600">
+                        <a href="#home" onclick="navigateTo('home'); return false;" class="underline">Home</a> / <span>How I Use AI in My Daily Work</span>
+                    </nav>
+
+                    <header class="space-y-4 max-w-[65ch]">
+                        <div class="font-mono text-xs font-semibold text-zinc-500">AI-Augmented UX Practice</div>
+                        <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#1F1F1D]">
+                            How I use AI in my daily work
+                        </h1>
+                        <p class="text-base sm:text-lg text-zinc-800">
+                            Integrating generative and code-first AI tools directly into my core UX workflow—compressing the loop from early problem framing to validated, interactive prototypes while maintaining enterprise-grade design rigour.
+                        </p>
+                    </header>
+
+                    <!-- 4 Clean Daily AI Pillars -->
+                    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Pillar 1 -->
+                        <div class="bg-white rounded-2xl border border-[#E6E2D8] p-6 sm:p-8 space-y-4">
+                            <div class="font-mono text-xs font-bold text-zinc-500">01 / Rapid Mockups, Design & User Validation</div>
+                            <h2 class="font-display text-xl font-bold text-[#1F1F1D]">Connected AI Prototyping & Testing Pipeline</h2>
+                            <p class="text-base text-zinc-800 max-w-[60ch]">
+                                Accelerating rapid mockups, visual exploration, interactive prototyping, and user validation through a connected toolchain:
+                            </p>
+                            <ul class="space-y-2 text-sm text-zinc-800 pt-2 border-t border-[#E6E2D8]">
+                                <li><strong>Generate Prompts:</strong> Gemini</li>
+                                <li><strong>Conceptualise:</strong> UX Pilot</li>
+                                <li><strong>Customise / Static Prototype:</strong> Figma</li>
+                                <li><strong>Dynamic Prototype:</strong> Replit</li>
+                                <li><strong>User Research & Validation:</strong> Maze</li>
+                            </ul>
+                        </div>
+
+                        <!-- Pillar 2 -->
+                        <div class="bg-white rounded-2xl border border-[#E6E2D8] p-6 sm:p-8 space-y-4">
+                            <div class="font-mono text-xs font-bold text-zinc-500">02 / Functional Code Prototyping</div>
+                            <h2 class="font-display text-xl font-bold text-[#1F1F1D]">Prototype Product Experiences with Claude Code</h2>
+                            <p class="text-base text-zinc-800 max-w-[60ch]">
+                                Translating UX concepts directly into functional, interactive front-end prototypes with Claude Code—allowing stakeholders and test participants to experience real data states, responsive layouts, and conditional logic early.
+                            </p>
+                        </div>
+
+                        <!-- Pillar 3 -->
+                        <div class="bg-white rounded-2xl border border-[#E6E2D8] p-6 sm:p-8 space-y-4">
+                            <div class="font-mono text-xs font-bold text-zinc-500">03 / Evidence & Behavioural Synthesis</div>
+                            <h2 class="font-display text-xl font-bold text-[#1F1F1D]">Deep Research with Data</h2>
+                            <p class="text-base text-zinc-800 max-w-[60ch]">
+                                Running deep, structured research across qualitative interview transcripts, usability telemetry, and survey data to uncover customer behaviour patterns and high-value product opportunities.
+                            </p>
+                        </div>
+
+                        <!-- Pillar 4 -->
+                        <div class="bg-white rounded-2xl border border-[#E6E2D8] p-6 sm:p-8 space-y-4">
+                            <div class="font-mono text-xs font-bold text-zinc-500">04 / Repeatable Discovery Operations</div>
+                            <h2 class="font-display text-xl font-bold text-[#1F1F1D]">Build Recurring AI Workflows</h2>
+                            <p class="text-base text-zinc-800 max-w-[60ch]">
+                                Building recurring, prompt-driven AI workflows that accelerate discovery synthesis, hypothesis framing, and evidence-backed product decisions across multidisciplinary teams.
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- The Repeatability Challenge: Design Handoff -->
+                    <section class="bg-white rounded-3xl border border-[#E6E2D8] p-7 sm:p-10 space-y-6">
+                        <div class="max-w-[65ch] space-y-3">
+                            <div class="font-mono text-xs font-bold text-zinc-500">Critical Evaluation Lens</div>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#1F1F1D]">
+                                The Repeatability Challenge: Design Handoff
+                            </h2>
+                            <p class="text-base text-zinc-800">
+                                In real-world product delivery, requirements evolve and designs are never static. The true measure of any AI or prototyping tool isn't its first draft—it's how reliably it supports ongoing iteration without breaking consistency between design and engineering:
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-5 rounded-2xl bg-[#FAF8F3] border border-[#E6E2D8] space-y-1.5">
+                                <div class="font-mono text-xs font-bold text-[#1F1F1D]">01. Rapid Designer Flexibility</div>
+                                <p class="text-sm text-zinc-800">Provide flexibility to designers to make changes quickly without rebuilding screens from scratch.</p>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-[#FAF8F3] border border-[#E6E2D8] space-y-1.5">
+                                <div class="font-mono text-xs font-bold text-[#1F1F1D]">02. Efficient Front-End Adoption</div>
+                                <p class="text-sm text-zinc-800">Enable front-end developers to apply those iterative changes cleanly and efficiently in production code.</p>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-[#FAF8F3] border border-[#E6E2D8] space-y-1.5">
+                                <div class="font-mono text-xs font-bold text-[#1F1F1D]">03. Single-Source Component Sync</div>
+                                <p class="text-sm text-zinc-800">Preserve structural consistency across design tokens, accessibility rules, and reusable components as designs evolve.</p>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-[#FAF8F3] border border-[#E6E2D8] space-y-1.5">
+                                <div class="font-mono text-xs font-bold text-[#1F1F1D]">04. Non-Disruptive Handoff</div>
+                                <p class="text-sm text-zinc-800">Maintain an efficient, non-disruptive design-to-developer handoff throughout the entire project life cycle.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            `;
+        }
+
+        /**
+         * PAGE 5: ABOUT PAGE
+         */
+        function renderAboutPage() {
+            return `
+                <div class="space-y-12">
+                    <nav aria-label="Breadcrumb" class="text-xs font-mono text-zinc-600">
+                        <a href="#home" onclick="navigateTo('home'); return false;" class="underline">Home</a> / <span>About Katy Bradley</span>
+                    </nav>
+
+                    <header class="space-y-5 max-w-[65ch]">
+                        <div class="font-mono text-xs font-semibold text-zinc-500">UX Design Consultant • 15 Years Experience</div>
+                        <h1 class="font-display text-3xl sm:text-4xl font-bold text-[#1F1F1D]">
+                            Grounded in core UX fundamentals, driven by measurable clarity.
+                        </h1>
+                        <p class="text-base sm:text-lg text-zinc-800">
+                            UX Design Leader with 15 years of experience delivering high-fidelity digital products across enterprise, multi-business, and public sector environments. Grounded in core UX fundamentals, I lead cross-organisational design strategies, coach cross-functional teams in design thinking, and drive usability.
+                        </p>
+                        <p class="text-base text-zinc-800">
+                            As a commercial-minded practitioner, I bridge the gap between commercial strategy, user needs, and technical execution—ensuring complex business goals translate into scalable, dev-ready solutions.
+                        </p>
+                    </header>
+
+                    <!-- End-to-End Practice Pillars -->
+                    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-2xl border border-[#E6E2D8] p-6 space-y-2">
+                            <div class="font-mono text-xs font-bold text-zinc-500">01 / Discovery & Research</div>
+                            <h2 class="font-display text-lg font-bold text-[#1F1F1D]">Empirical Field & Quantitative Research</h2>
+                            <p class="text-base text-zinc-800">
+                                Conducting contextual inquiries at live operational hubs, desk-side card sorting, SUS usability benchmarking, and large-scale Likert surveys to anchor every product decision in evidence.
+                            </p>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-[#E6E2D8] p-6 space-y-2">
+                            <div class="font-mono text-xs font-bold text-zinc-500">02 / Workshops & Alignment</div>
+                            <h2 class="font-display text-lg font-bold text-[#1F1F1D]">Enterprise Design Thinking Facilitation</h2>
+                            <p class="text-base text-zinc-800">
+                                Directing multi-stakeholder workshops (5 Whys, Hill Statements, As-Is vs. To-Be journey maps, and 2x2 Prioritisation Grids) to align executives, policy leads, and engineers.
+                            </p>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-[#E6E2D8] p-6 space-y-2">
+                            <div class="font-mono text-xs font-bold text-zinc-500">03 / Accessibility & Governance</div>
+                            <h2 class="font-display text-lg font-bold text-[#1F1F1D]">GDS Service Standards & WCAG 2.1</h2>
+                            <p class="text-base text-zinc-800">
+                                Authoring design fundamentals guides, remediating assistive technology barriers (JAWS, NVDA, Voice), and guiding national public services through 14/14 GDS Service Standard assessments.
+                            </p>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-[#E6E2D8] p-6 space-y-2">
+                            <div class="font-mono text-xs font-bold text-zinc-500">04 / Prototyping & Delivery</div>
+                            <h2 class="font-display text-lg font-bold text-[#1F1F1D]">From Paper Wireframes to Dev-Ready Code</h2>
+                            <p class="text-base text-zinc-800">
+                                Iterating rapidly across paper prototypes, Figma component libraries, and AI/coded prototypes—pairing closely with engineers from discovery to production release.
+                            </p>
+                        </div>
+                    </section>
+
+                    <div class="pt-2">
+                        <a href="#cv" onclick="navigateTo('cv'); return false;" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#1F1F1D] text-[#FAF8F3] text-sm font-semibold hover:bg-zinc-800">
+                            <span>Read CV overview</span>
+                            <span>→</span>
+                        </a>
+                    </div>
+                </div>
+            `;
+        }
+
+        /**
+         * PAGE 6: DEDICATED CURRICULUM VITAE (CV) PAGE
+         */
+        function renderCVPage() {
+            return `
+                <div class="space-y-10">
+                    <nav aria-label="Breadcrumb" class="text-xs font-mono text-zinc-600 no-print">
+                        <a href="#home" onclick="navigateTo('home'); return false;" class="underline">Home</a> / <span>Curriculum Vitae</span>
+                    </nav>
+
+                    <div class="bg-white rounded-3xl border border-[#E6E2D8] p-7 sm:p-10 space-y-8">
+                        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E6E2D8]">
+                            <div>
+                                <h1 class="font-display text-3xl font-bold text-[#1F1F1D]">Katy Bradley</h1>
+                                <p class="font-mono text-xs text-zinc-600 mt-1">
+                                    UX Design Consultant • 15 Years Experience • United Kingdom •
+                                    <a href="https://www.linkedin.com/in/katybradley1" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#1F1F1D]">linkedin.com/in/katybradley1 ↗</a>
+                                </p>
+                            </div>
+                            <button onclick="window.print()" class="no-print inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1F1F1D] text-[#FAF8F3] text-xs font-semibold hover:bg-zinc-800 self-start">
+                                <span>Print / Save as PDF</span>
+                            </button>
+                        </header>
+
+                        <!-- Executive Summary -->
+                        <section class="space-y-2 max-w-[65ch]">
+                            <h2 class="font-mono text-xs font-bold text-zinc-500">Executive Profile</h2>
+                            <p class="text-base text-zinc-800">
+                                UX Design Leader with 15 years of experience delivering high-fidelity digital products across enterprise, multi-business, and public sector environments. Grounded in core UX fundamentals, I lead cross-organisational design strategies, coach cross-functional teams in design thinking, and drive usability. As a commercial-minded practitioner, I bridge the gap between commercial strategy, user needs, and technical execution—ensuring complex business goals translate into scalable, dev-ready solutions.
+                            </p>
+                        </section>
+
+                        <!-- Experience -->
+                        <section class="space-y-4">
+                            <h2 class="font-mono text-xs font-bold text-zinc-500">Experience</h2>
+                            <div class="space-y-4">
+                                <div class="p-5 rounded-2xl bg-[#FAF8F3] border border-[#E6E2D8] space-y-2">
+                                    <div class="flex flex-wrap justify-between gap-2">
+                                        <h3 class="font-display font-bold text-base text-[#1F1F1D]">Lead UX Design Consultant — Thoughtworks</h3>
+                                        <span class="font-mono text-xs text-zinc-600">Nov 2017 – Present</span>
+                                    </div>
+                                    <p class="text-sm text-zinc-800 max-w-[65ch]">
+                                        Acting as a client-side Design Lead within a global technology consultancy, I managed and mentored cross-functional design teams to deliver ambitious digital products across the public, healthcare, and automotive sectors.
+                                    </p>
+                                    <ul class="list-disc pl-5 space-y-1.5 text-sm text-zinc-800 max-w-[65ch]">
+                                        <li><strong>End-to-End Product Design:</strong> Led product discovery, user research, and UI design from scratch within Lean and Agile (Scrum/XP) environments.</li>
+                                        <li><strong>Leadership & Strategy:</strong> Managed and mentored client-side designers while partnering with enterprise stakeholders to drive product innovation, mobile strategy, and customer experience.</li>
+                                    </ul>
+                                </div>
+
+                                <div class="p-5 rounded-2xl bg-[#FAF8F3] border border-[#E6E2D8] space-y-2">
+                                    <div class="flex flex-wrap justify-between gap-2">
+                                        <h3 class="font-display font-bold text-base text-[#1F1F1D]">Senior UX Software Designer — IBM</h3>
+                                        <span class="font-mono text-xs text-zinc-600">Jan 2015 – Nov 2017</span>
+                                    </div>
+                                    <p class="text-sm text-zinc-800 max-w-[65ch]">
+                                        Delivered iterative UX design and strategic product direction across eight enterprise, cloud, and IoT software teams (including Cloud Integration, Watson IoT, Hybrid Cloud, WebSphere MQ, and SPSS Modeler) within cross-functional Agile environments.
+                                    </p>
+                                    <ul class="list-disc pl-5 space-y-1.5 text-sm text-zinc-800 max-w-[65ch]">
+                                        <li><strong>Product & Strategy:</strong> Partnered with product management and engineering to drive user-centric design and strategic product decisions.</li>
+                                        <li><strong>Facilitation & Leadership:</strong> Led client and internal Design Thinking workshops, and spearheaded the IBM Accessibility Design UK education group.</li>
+                                        <li><strong>Mentorship & Outreach:</strong> Mentored junior designers, interviewed design candidates, and led STEM and Women in Technology workshops.</li>
+                                    </ul>
+                                </div>
+
+                                <div class="p-5 rounded-2xl bg-[#FAF8F3] border border-[#E6E2D8] space-y-1.5">
+                                    <div class="flex flex-wrap justify-between gap-2">
+                                        <h3 class="font-display font-bold text-base text-[#1F1F1D]">UX Designer — magnetic North</h3>
+                                        <span class="font-mono text-xs text-zinc-600">Sep 2014 – Dec 2014</span>
+                                    </div>
+                                    <p class="text-sm text-zinc-800 max-w-[65ch]">
+                                        Conducted user research and translated user needs into actionable design concepts within a small, fast-paced design agency team. Delivered rapid, independent work against tight deadlines across diverse digital projects, synthesising complex research findings into creative presentations for wider project teams.
+                                    </p>
+                                </div>
+
+                                <div class="p-5 rounded-2xl bg-[#FAF8F3] border border-[#E6E2D8] space-y-2">
+                                    <div class="flex flex-wrap justify-between gap-2">
+                                        <h3 class="font-display font-bold text-base text-[#1F1F1D]">Junior UX Design Trainee — BBC</h3>
+                                        <span class="font-mono text-xs text-zinc-600">May 2013 – May 2014</span>
+                                    </div>
+                                    <p class="text-sm text-zinc-800 max-w-[65ch]">
+                                        Completed four three-month UX rotations across major BBC divisions—Knowledge & Learning, Sport, Children’s (CBBC & CBeebies), and Connected Red Button & IPTV—adapting design solutions to diverse audiences and tight deadlines.
+                                    </p>
+                                    <ul class="list-disc pl-5 space-y-1.5 text-sm text-zinc-800 max-w-[65ch]">
+                                        <li><strong>User Research & Prototyping:</strong> Conducted on-site user testing in local schools to evaluate early-stage prototypes, games, apps, and websites for children’s audiences.</li>
+                                        <li><strong>Design Systems & Agile Delivery:</strong> Designed data-driven applications in fast-paced environments while adhering strictly to the BBC’s Global Experience Language (GEL) framework.</li>
+                                        <li><strong>Stakeholder Management:</strong> Collaborated with cross-functional product teams and stakeholders across 11 distinct products, balancing competing priorities across varied subject matters.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Core Skills & AI Toolset -->
+                        <section class="space-y-3">
+                            <h2 class="font-mono text-xs font-bold text-zinc-500">Core UX Capabilities & AI Toolset</h2>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-lg bg-[#FAF8F3] border border-[#E6E2D8] text-xs font-semibold">Enterprise Design Thinking</span>
+                                <span class="px-3 py-1 rounded-lg bg-[#FAF8F3] border border-[#E6E2D8] text-xs font-semibold">GDS Service Standard (14/14)</span>
+                                <span class="px-3 py-1 rounded-lg bg-[#FAF8F3] border border-[#E6E2D8] text-xs font-semibold">WCAG 2.1 AA / AAA Governance</span>
+                                <span class="px-3 py-1 rounded-lg bg-[#FAF8F3] border border-[#E6E2D8] text-xs font-semibold">Contextual Inquiry & Card Sorting</span>
+                                <span class="px-3 py-1 rounded-lg bg-[#FAF8F3] border border-[#E6E2D8] text-xs font-semibold">SUS & Likert Benchmarking</span>
+                                <span class="px-3 py-1 rounded-lg bg-[#FAF8F3] border border-[#E6E2D8] text-xs font-semibold">Figma & Adobe XD</span>
+                                <span class="px-3 py-1 rounded-lg bg-[#FAF8F3] border border-[#E6E2D8] text-xs font-semibold">Claude Code, Gemini & UX Pilot</span>
+                                <span class="px-3 py-1 rounded-lg bg-[#FAF8F3] border border-[#E6E2D8] text-xs font-semibold">Replit & Maze Validation</span>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            `;
+        }
+
+        /**
+         * Accessible Lightbox Controls for Case Study Artefacts
+         */
+        let lastFocusedTrigger = null;
+
+        function openLightbox(src, caption) {
+            lastFocusedTrigger = document.activeElement;
+            const modal = document.getElementById('image-lightbox');
+            const img = document.getElementById('lightbox-img');
+            const cap = document.getElementById('lightbox-caption');
+            img.src = src;
+            img.alt = caption;
+            cap.textContent = caption;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('lightbox-close').focus();
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('image-lightbox');
+            if (!modal || modal.classList.contains('hidden')) return;
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+            if (lastFocusedTrigger) lastFocusedTrigger.focus();
+        }
+
+        document.getElementById('image-lightbox').addEventListener('click', (e) => {
+            if (e.target.id === 'image-lightbox') closeLightbox();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // Support browser Back/Forward buttons across traditional pages
+        window.addEventListener('hashchange', () => {
+            renderRoute(window.location.hash);
+        });
+
+        // Expose handlers globally for inline event attributes
+        window.navigateTo = navigateTo;
+        window.openLightbox = openLightbox;
+        window.closeLightbox = closeLightbox;
+
+        // Initial page render
+        renderRoute(window.location.hash || '#home');
+    </script>
+</body>
+</html>
